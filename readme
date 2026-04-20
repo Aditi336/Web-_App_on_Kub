@@ -1,0 +1,27 @@
+1. docker run -d -p 8080:80 my-nginx-app
+    # -p <host_port>:<container_port>
+    # 8080 is the host port
+    # 80 is the container port
+    # after performing this opaeration we are able to see the .html file contents in the localhost:8080
+
+2. Create a Dockerfile
+
+3. Build and Run Docker Image
+    # docker build -t my-nginx-app .
+    # docker run -d -p 8080:80 my-nginx-app
+
+4. we need to push the docker image to docker hub
+    # docker image, is the image which is the internal computer like in the local
+    # by pushing docker image to docker hub, is like uploading the image to cloud
+    # kuberntes pull the required image using "username/image" ffrom the docker hub and deploy it in the required pod
+    # cmd to push docker image to docker hub: 
+        ### docker tag my-nginx-app amulu874/my-nginx-app
+        ### docker push amulu874/my-nginx-app
+    
+    # cmd to rebuild the docker image
+        ### docker build -t your-username/my-nginx-app .
+        ### docker push your-username/my-nginx-app = this is used to push the updated image
+    # cmd to rebuild the kuberntes
+        ### se don't need to deploy the deployment-index.yaml or service-index.yaml file because yaml file has the docker name assigned. Kuberntes pull the updated instance by default
+5. deployed deployment-index.yaml and service-index.yaml file which is of type nodeport
+    # i used minkube service <service-name> to check if the deployed html file is showing
